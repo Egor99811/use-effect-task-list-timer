@@ -1,7 +1,11 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 export function TitleSync() {
   const [count, setCount] = React.useState(0);
+
+  useEffect(() => {
+    document.title = `You clicked ${count} times`;
+  }, [count]);
 
   return (
     <div style={{ fontFamily: "sans-serif" }}>
